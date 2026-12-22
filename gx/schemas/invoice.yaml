@@ -1,0 +1,28 @@
+name: invoice
+day_first: true            # 03/04/2026 is 3 April
+
+fields:
+  invoice_number: { type: string, required: true, labelled: true, labels: ["invoice no", "invoice number", "invoice #"] }
+  issue_date:     { type: date,   required: true }
+  due_date:       { type: date,   labels: ["due date", "payment due", "pay by"] }
+  supplier:       { type: string, required: true, hint: "the company sending the invoice" }
+  customer:       { type: string, required: true, hint: "the company being billed" }
+  po_number:      { type: string, labelled: true, labels: ["po number", "purchase order", "your ref"] }
+  subtotal:       { type: money,  required: true }
+  vat:            { type: money,  required: true }
+  total:          { type: money,  required: true, hint: "amount payable including VAT" }
+
+tables:
+  lines:
+    required: true
+    columns:
+      description: { type: string, required: true }
+      quantity:    { type: number, required: true }
+      unit_price:  { type: money,  required: true }
+      amount:      { type: money,  required: true }
+
+rules:
+  - { each: lines, check: "quantity * unit_price == amount" }
+  - { check: "sum(lines.amount) == subtotal" }
+  - { check: "subtotal + vat == total" }
+  - { check: "due_date >= issue_date" }

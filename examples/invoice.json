@@ -1,0 +1,65 @@
+{
+ "fields": {
+  "invoice_number": {
+   "value": "INV-20417",
+   "quote": "Invoice no: INV-20417"
+  },
+  "issue_date": {
+   "value": "2026-04-03",
+   "quote": "Date: 03/04/2026"
+  },
+  "due_date": {
+   "value": "2026-05-03",
+   "quote": "Payment due: 03/05/2026"
+  },
+  "supplier": {
+   "value": "Mersey Fine Wines Ltd",
+   "quote": "Mersey Fine Wines Ltd"
+  },
+  "customer": {
+   "value": "The Copper Lantern",
+   "quote": "Bill to: The Copper Lantern"
+  },
+  "po_number": {
+   "value": "PO-3308",
+   "quote": "PO number: PO-3308"
+  },
+  "subtotal": {
+   "value": "414.60",
+   "quote": "Subtotal £414.60"
+  },
+  "vat": {
+   "value": "82.92",
+   "quote": "VAT at 20% £82.92"
+  },
+  "total": {
+   "value": "497.52",
+   "quote": "Total due £497.52"
+  }
+ },
+ "tables": {
+  "lines": [
+   {
+    "description": "House red 75cl",
+    "quantity": 24,
+    "unit_price": "7.40",
+    "amount": "177.60",
+    "quote": "House red 75cl 24 7.40 177.60"
+   },
+   {
+    "description": "Linen napkins (pack 50)",
+    "quantity": 6,
+    "unit_price": "18.25",
+    "amount": "109.50",
+    "quote": "Linen napkins (pack 50) 6 18.25 109.50"
+   },
+   {
+    "description": "Pint glasses x48",
+    "quantity": 3,
+    "unit_price": "42.50",
+    "amount": "127.50",
+    "quote": "Pint glasses x48 3 42.50 127.50"
+   }
+  ]
+ }
+}

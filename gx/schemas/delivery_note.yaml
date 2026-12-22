@@ -1,0 +1,19 @@
+# A second document type, to show that new ones need no code.
+name: delivery_note
+day_first: true
+
+fields:
+  note_number:   { type: string, required: true, labels: ["delivery note"] }
+  delivery_date: { type: date,   required: true }
+  supplier:      { type: string, required: true }
+  total_cases:   { type: number, required: true }
+
+tables:
+  items:
+    required: true
+    columns:
+      description: { type: string, required: true }
+      cases:       { type: number, required: true }
+
+rules:
+  - { check: "sum(items.cases) == total_cases" }
